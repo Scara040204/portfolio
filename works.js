@@ -1,5 +1,5 @@
 window.PORTFOLIO_WORKS = {
-  featured: ["nobel", "xhs-fed-hike", "anchoring", "fibonacci", "film-japan"],
+  featured: ["dy-opened-ai-era", "xhs-fed-hike", "anchoring", "dy-news-quote-skill", "film-japan"],
   items: [
     {
       id: "xhs-fed-hike",

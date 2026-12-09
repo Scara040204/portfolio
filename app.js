@@ -85,7 +85,7 @@
   });
 
   // current section indicator in the drawer
-  const sections = ["hero", "douyin", "xhs", "grok", "about"]
+  const sections = ["hero", "douyin", "xhs", "grok"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   if ("IntersectionObserver" in window && sections.length) {

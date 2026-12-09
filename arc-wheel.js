@@ -1,5 +1,5 @@
 /* Side arc "wheels": a light-gray gradient arc along each side edge, with the
-   section labels (首页 / 小红书 / Grok 短片 / 抖音 / 关于) arranged along it.
+   section labels (首页 / 小红书 / Grok 短片 / 抖音) arranged along it.
    Scrolling turns the wheel (one CSS transform on the tick ring, labels are
    repositioned along the arc) so the current section's label sits at the
    vertical middle, next to a fixed marker.
@@ -20,7 +20,6 @@
     { id: "douyin", label: "抖音" },
     { id: "xhs", label: "小红书" },
     { id: "grok", label: "Grok 短片" },
-    { id: "about", label: "关于" },
   ].filter((s) => document.getElementById(s.id));
   const N = SECTIONS.length;
   const MINOR_PER_SECTION = 4;
