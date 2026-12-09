@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>孙 · 作品集</title>
+<meta name="description" content="孙（Scara）个人作品集：小红书财经图文、Grok 知识短片、抖音知识短片与金句图文。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas class="bg-grid" id="bgGrid" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">SUN</div>
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <nav class="drawer" id="drawer" aria-label="站点导航" aria-hidden="true" inert>
+    <a href="#hero">首页</a>
+    <a href="#douyin">抖音</a>
+    <a href="#xhs">小红书</a>
+    <a href="#grok">Grok 短片</a>
+    <a href="#about">关于</a>
+  </nav>
+
+  <!-- side arc wheels: current section indicator (arc-wheel.js) -->
+  <nav class="arc-wheel" data-side="left" aria-label="左侧分区轮盘">
+    <svg focusable="false"></svg>
+  </nav>
+  <nav class="arc-wheel" data-side="right" aria-hidden="true">
+    <svg focusable="false"></svg>
+  </nav>
+
+  <main>
+    <section class="hero" id="hero">
+      <h1 class="hero-title">
+        <span class="ln"><span>作品集</span></span>
+        <span class="ln"><span>PORTFOLIO</span></span>
+      </h1>
+
+      <div class="hero-meta">
+        <span class="meta-left">SUN · SCARA</span>
+        <span class="meta-mid">财经图文 · 知识短片 · 竖屏与横屏实验</span>
+        <a class="meta-right" href="#works">查看作品</a>
+      </div>
+
+      <div class="hero-cards" id="heroCards">
+        <!-- filled by JS from featured -->
+      </div>
+    </section>
+
+    <div class="section-bar bar-muted" id="works">
+      <span>// SECTION 01: 抖音</span>
+      <span class="pill">Sun040204</span>
+    </div>
+
+    <section class="works" id="douyin">
+      <div class="works-intro">
+        <h2>抖音</h2>
+        <p>账号 <strong>Sun040204</strong>。近三个月发布的 33 条作品：知识短片和 AI 人物金句图文。</p>
+      </div>
+      <div class="card-grid" id="douyinGrid"></div>
+    </section>
+
+    <div class="section-bar bar-red">
+      <span>// SECTION 02: 小红书</span>
+      <span class="pill">近 3 个月 · 财经 431</span>
+    </div>
+
+    <section class="works" id="xhs">
+      <div class="works-intro">
+        <h2>小红书图文</h2>
+        <p>账号 <strong>Scara</strong>。近三个月的金融 431 论述题图文。</p>
+      </div>
+      <div class="card-grid" id="xhsGrid"></div>
+    </section>
+
+    <div class="section-bar bar-red">
+      <span>// SECTION 03: GROK 短片</span>
+      <span class="pill">2026 · 10–11 月</span>
+    </div>
+
+    <section class="works" id="grok">
+      <div class="works-intro">
+        <h2>Grok 上的知识短片</h2>
+        <p>10–11 月完成的知识片与实验片。点击卡片可站内播放。</p>
+      </div>
+      <div class="card-grid" id="grokGrid"></div>
+    </section>
+
+    <div class="section-bar bar-red">
+      <span>// SECTION 04: ABOUT</span>
+      <span class="pill">孙</span>
+    </div>
+
+    <section class="about" id="about">
+      <h2>关于</h2>
+      <p>孙（Sun Scara）。做财经与知识向内容：小红书图文论述题、电影感知识短片。本站视觉语言参考暗色大字海报风，作品均为本人近期制作或发布。</p>
+      <ul class="about-list">
+        <li>小红书：Scara</li>
+        <li>抖音：Sun040204</li>
+        <li>时间范围：约 2026-09 至 2026-12</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 孙 · 作品集</span>
+    <span>SUN · SCARA</span>
+  </footer>
+
+  <dialog id="player" class="player" aria-labelledby="playerTitle">
+    <form method="dialog" class="player-close-wrap">
+      <button class="player-close" aria-label="关闭">×</button>
+    </form>
+    <button class="player-nav player-prev" id="playerPrev" type="button" aria-label="上一个作品"><span aria-hidden="true">‹</span></button>
+    <button class="player-nav player-next" id="playerNext" type="button" aria-label="下一个作品"><span aria-hidden="true">›</span></button>
+    <div class="player-body">
+      <video id="playerVideo" controls playsinline></video>
+      <div id="playerGallery" class="player-gallery" hidden></div>
+      <div class="player-meta">
+        <div class="player-meta-text">
+          <h3 id="playerTitle"></h3>
+          <p id="playerSub"></p>
+        </div>
+        <div class="player-actions">
+          <span class="player-count" id="playerCount" aria-live="polite"></span>
+          <a id="playerLink" class="player-link" href="#" target="_blank" rel="noopener noreferrer" hidden>在抖音查看 ↗</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="works.js"></script>
+  <script src="app.js"></script>
+  <script src="bg-grid.js"></script>
+  <script src="arc-wheel.js"></script>
+</body>
+</html>
